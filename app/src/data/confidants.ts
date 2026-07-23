@@ -1243,3 +1243,9 @@ export const getConfidantRewards = (confidantId: number, rank: number) => {
   if (!confidant) return null
   return confidant.ranks.find(r => r.rank === rank)?.rewards ?? null
 }
+
+/**
+ * 获取所有塔罗牌弧
+ */
+export const getConfidantArcanas = (): string[] =>
+  [...new Set(confidants.map(c => c.arcana))].sort()

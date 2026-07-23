@@ -182,7 +182,10 @@ export const schoolAnswers: SchoolAnswer[] = [
  * 获取指定月份的事件
  */
 export const getEventsByMonth = (month: number): CalendarEvent[] =>
-  calendarEvents.filter(e => parseInt(e.date.split('-')[0]) === month)
+  calendarEvents.filter(e => {
+    const parts = e.date.split('-')
+    return parts[0] !== undefined && parseInt(parts[0]) === month
+  })
 
 /**
  * 获取指定日期的事件
@@ -224,4 +227,7 @@ export const getSchoolAnswer = (date: string): SchoolAnswer | undefined =>
  * 获取指定月份的课堂答案
  */
 export const getSchoolAnswersByMonth = (month: number): SchoolAnswer[] =>
-  schoolAnswers.filter(a => parseInt(a.date.split('-')[0]) === month)
+  schoolAnswers.filter(a => {
+    const parts = a.date.split('-')
+    return parts[0] !== undefined && parseInt(parts[0]) === month
+  })

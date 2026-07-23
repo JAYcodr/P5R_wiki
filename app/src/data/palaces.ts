@@ -485,7 +485,7 @@ export const searchPalaces = (query: string): Palace[] => {
     p.name.toLowerCase().includes(lowerQuery) ||
     p.owner.includes(query) ||
     p.theme.includes(query) ||
-    p.description?.toLowerCase().includes(lowerQuery)
+    p.mapDescription?.toLowerCase().includes(lowerQuery)
   )
 }
 

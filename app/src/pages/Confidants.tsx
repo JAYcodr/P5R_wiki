@@ -1,18 +1,16 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { confidants, getAllArcanas } from '@/data/confidants'
+import { confidants, getConfidantArcanas } from '@/data/confidants'
 
 export default function Confidants() {
   const [selectedConfidant, setSelectedConfidant] = useState<number | null>(null)
   const [arcanaFilter, setArcanaFilter] = useState('')
 
-  const arcanas = getAllArcanas()
+  const arcanas = getConfidantArcanas()
 
   const filtered = arcanaFilter
     ? confidants.filter(c => c.arcana === arcanaFilter)
     : confidants
-
-  const getConfidant = (id: number) => confidants.find(c => c.id === id)
 
   return (
     <div className="min-h-screen py-12">

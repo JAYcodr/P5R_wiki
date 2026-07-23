@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
 import { motion } from 'framer-motion'
-import { collectibles, getAllCollectibleTypes, getCollectiblesByType } from '@/data/collectibles'
+import { collectibles, getAllCollectibleTypes } from '@/data/collectibles'
 
 export default function Collectibles() {
   const [selectedType, setSelectedType] = useState('')

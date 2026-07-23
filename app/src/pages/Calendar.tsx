@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
 import { motion } from 'framer-motion'
-import { calendarEvents, schoolAnswers, getEventsByMonth, getSchoolAnswersByMonth } from '@/data/calendar'
+import { calendarEvents, getEventsByMonth, getSchoolAnswersByMonth } from '@/data/calendar'
 
 const months = [
   { id: 4, name: '4月', season: '春' },

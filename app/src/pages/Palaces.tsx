@@ -5,8 +5,6 @@ import { palaces } from '@/data/palaces'
 export default function Palaces() {
   const [selectedPalace, setSelectedPalace] = useState<number | null>(null)
 
-  const getPalace = (id: number) => palaces.find(p => p.id === id)
-
   return (
     <div className="min-h-screen py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
