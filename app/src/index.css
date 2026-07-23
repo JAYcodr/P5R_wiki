@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* P5R 设计系统 - CSS 变量 */
+:root {
+  /* 主色 */
+  --p5-red: #E60012;
+  --p5-red-dark: #B8000E;
+  --p5-red-light: #FF1A2C;
+  
+  /* 暗色系 */
+  --p5-black: #0D0D0D;
+  --p5-dark: #1A1A1A;
+  --p5-darker: #141414;
+  --p5-gray: #2A2A2A;
+  --p5-gray-light: #3A3A3A;
+  
+  /* 点缀色 */
+  --p5-gold: #FFD700;
+  --p5-gold-dark: #CCB000;
+  --p5-white: #FFFFFF;
+  --p5-white-dark: #F0F0F0;
+  
+  /* 功能色 */
+  --p5-green: #00FF41;
+  --p5-blue: #4FC3F7;
+  --p5-purple: #CE93D8;
+  --p5-orange: #FFB74D;
+  
+  /* 字体 */
+  --font-heading: 'Orbitron', sans-serif;
+  --font-body: 'Noto Sans SC', system-ui, sans-serif;
+}
+
+/* 基础样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--p5-black);
+  color: var(--p5-white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 自定义滚动条 - P5R 风格 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--p5-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--p5-red);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--p5-red-light);
+}
+
+/* 选中文本样式 */
+::selection {
+  background: rgba(230, 0, 18, 0.4);
+  color: white;
+}
+
+/* P5R 卡片组件 */
+@layer components {
+  .p5-card {
+    @apply relative bg-p5-dark/80 backdrop-blur-md border-l-4 border-p5-red;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  }
+  
+  .p5-card-hover {
+    @apply p5-card transition-all duration-300 hover:shadow-p5 hover:border-p5-red-light;
+  }
+  
+  .p5-card-hover:hover {
+    transform: translateY(-2px);
+  }
+  
+  .p5-button {
+    @apply px-6 py-3 bg-p5-red text-white font-heading font-bold uppercase tracking-wider;
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    transition: all 0.2s ease;
+  }
+  
+  .p5-button:hover {
+    @apply bg-p5-red-light shadow-p5;
+    transform: translateY(-1px);
+  }
+  
+  .p5-button:active {
+    transform: translateY(0);
+  }
+  
+  .p5-button-secondary {
+    @apply px-4 py-2 bg-transparent border-2 border-p5-red text-p5-red font-heading font-bold uppercase tracking-wider;
+    transition: all 0.2s ease;
+  }
+  
+  .p5-button-secondary:hover {
+    @apply bg-p5-red text-white shadow-p5;
+  }
+  
+  .p5-tag {
+    @apply inline-flex items-center px-3 py-1 text-xs font-heading font-bold uppercase;
+    background: rgba(230, 0, 18, 0.2);
+    border: 1px solid rgba(230, 0, 18, 0.5);
+    clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+  }
+  
+  .p5-tag-gold {
+    background: rgba(255, 215, 0, 0.2);
+    border-color: rgba(255, 215, 0, 0.5);
+    color: var(--p5-gold);
+  }
+  
+  .p5-tag-green {
+    background: rgba(0, 255, 65, 0.2);
+    border-color: rgba(0, 255, 65, 0.5);
+    color: var(--p5-green);
+  }
+  
+  /* P5R 标题装饰 */
+  .p5-title {
+    @apply font-heading font-bold uppercase tracking-wider;
+    position: relative;
+    display: inline-block;
+  }
+  
+  .p5-title::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--p5-red);
+    clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+  }
+  
+  /* P5R 分割线 */
+  .p5-divider {
+    @apply w-full h-px bg-gradient-to-r from-transparent via-p5-red to-transparent;
+    opacity: 0.5;
+  }
+  
+  /* P5R 玻璃拟态 */
+  .p5-glass {
+    background: rgba(26, 26, 26, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(230, 0, 18, 0.2);
+  }
+  
+  /* P5R 输入框 */
+  .p5-input {
+    @apply w-full px-4 py-3 bg-p5-dark border-2 border-p5-gray text-p5-white placeholder-p5-gray-light;
+    transition: all 0.2s ease;
+  }
+  
+  .p5-input:focus {
+    @apply outline-none border-p5-red shadow-p5;
+  }
+}
+
+/* 响应式适配 */
+@media (min-width: 1920px) {
+  html {
+    font-size: 112.5%; /* 18px */
+  }
+}
+
+@media (min-width: 2560px) {
+  html {
+    font-size: 125%; /* 20px */
+  }
+}
+
+@media (min-width: 3840px) {
+  html {
+    font-size: 150%; /* 24px */
+  }
+}
+
+/* 动画优化 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 工具类 */
+.text-gradient-red {
+  background: linear-gradient(135deg, #E60012 0%, #FF6B6B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 光标自定义 - 红色匕首形状 */
+@layer base {
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23E60012' stroke-width='2'%3E%3Cpath d='M14.5 17.5L3 6V3h3l11.5 11.5'/%3E%3Cpath d='M13 19l6-6'/%3E%3Cpath d='M16 16l4 4'/%3E%3Cpath d='M19 21l2-2'/%3E%3C/svg%3E") 2 2, auto;
+  }
+  
+  a, button, [role="button"], input, select, textarea {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%23E60012' stroke='%23FFFFFF' stroke-width='1'%3E%3Cpath d='M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z'/%3E%3C/svg%3E") 8 2, pointer;
+  }
+}
