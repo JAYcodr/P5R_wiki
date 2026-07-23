@@ -1,17 +1,18 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { wikiStats } from '@/data'
 
 const features = [
-  { path: '/persona', title: 'Persona 图鉴', desc: '192 个人格面具全资料', icon: '👤', color: 'from-red-600 to-red-900' },
-  { path: '/confidants', title: 'Co-op 指南', desc: '24 个协助者完整攻略', icon: '🤝', color: 'from-blue-600 to-blue-900' },
-  { path: '/calendar', title: '日程规划', desc: '全年日程安排建议', icon: '📅', color: 'from-green-600 to-green-900' },
-  { path: '/palaces', title: '殿堂攻略', desc: '9 个殿堂详细攻略', icon: '🏛️', color: 'from-purple-600 to-purple-900' },
-  { path: '/battle', title: '战斗系统', desc: '异常状态与技能详解', icon: '⚔️', color: 'from-orange-600 to-orange-900' },
+  { path: '/persona', title: 'Persona 图鉴', desc: `${wikiStats.totalPersonas} 个人格面具全资料`, icon: '👤', color: 'from-red-600 to-red-900' },
+  { path: '/confidants', title: 'Co-op 指南', desc: `${wikiStats.totalConfidants} 个协助者完整攻略`, icon: '🤝', color: 'from-blue-600 to-blue-900' },
+  { path: '/calendar', title: '日程规划', desc: `${wikiStats.totalCalendarEvents} 个关键事件`, icon: '📅', color: 'from-green-600 to-green-900' },
+  { path: '/palaces', title: '殿堂攻略', desc: `${wikiStats.totalPalaces} 个殿堂详细攻略`, icon: '🏛️', color: 'from-purple-600 to-purple-900' },
+  { path: '/battle', title: '战斗系统', desc: `${wikiStats.totalStatusEffects} 种异常状态`, icon: '⚔️', color: 'from-orange-600 to-orange-900' },
   { path: '/velvet-room', title: '合成模拟', desc: 'Persona 合成路径', icon: '🔮', color: 'from-cyan-600 to-cyan-900' },
-  { path: '/social-stats', title: '人格指数', desc: '五维属性提升指南', icon: '📊', color: 'from-pink-600 to-pink-900' },
-  { path: '/difficulty', title: '难度指南', desc: '各难度差异详解', icon: '🎯', color: 'from-yellow-600 to-yellow-900' },
-  { path: '/collectibles', title: '收集要素', desc: '全收集品位置', icon: '📦', color: 'from-indigo-600 to-indigo-900' },
-  { path: '/school', title: '课堂答案', desc: '全问题答案一览', icon: '📚', color: 'from-teal-600 to-teal-900' },
+  { path: '/social-stats', title: '人格指数', desc: `${wikiStats.totalSocialStatActivities} 种提升方式`, icon: '📊', color: 'from-pink-600 to-pink-900' },
+  { path: '/difficulty', title: '难度指南', desc: `${wikiStats.totalDifficultySettings} 种难度对比`, icon: '🎯', color: 'from-yellow-600 to-yellow-900' },
+  { path: '/collectibles', title: '收集要素', desc: `${wikiStats.totalCollectibles} 个收集品`, icon: '📦', color: 'from-indigo-600 to-indigo-900' },
+  { path: '/school', title: '课堂答案', desc: `${wikiStats.totalSchoolAnswers} 个问题答案`, icon: '📚', color: 'from-teal-600 to-teal-900' },
   { path: '/equipment', title: '道具装备', desc: '武器防具饰品图鉴', icon: '🛡️', color: 'from-amber-600 to-amber-900' },
   { path: '/bosses', title: 'Boss 图鉴', desc: '全 Boss 攻略', icon: '👹', color: 'from-rose-600 to-rose-900' },
 ]
@@ -127,20 +128,28 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div>
-              <div className="text-4xl md:text-5xl font-heading font-black text-p5-red mb-2">192</div>
+              <div className="text-4xl md:text-5xl font-heading font-black text-p5-red mb-2">
+                {wikiStats.totalPersonas}
+              </div>
               <div className="text-p5-gray-light text-sm">Persona</div>
             </div>
             <div>
-              <div className="text-4xl md:text-5xl font-heading font-black text-p5-red mb-2">24</div>
+              <div className="text-4xl md:text-5xl font-heading font-black text-p5-red mb-2">
+                {wikiStats.totalConfidants}
+              </div>
               <div className="text-p5-gray-light text-sm">Co-op 角色</div>
             </div>
             <div>
-              <div className="text-4xl md:text-5xl font-heading font-black text-p5-red mb-2">9</div>
+              <div className="text-4xl md:text-5xl font-heading font-black text-p5-red mb-2">
+                {wikiStats.totalPalaces}
+              </div>
               <div className="text-p5-gray-light text-sm">殿堂</div>
             </div>
             <div>
-              <div className="text-4xl md:text-5xl font-heading font-black text-p5-red mb-2">365</div>
-              <div className="text-p5-gray-light text-sm">天日程</div>
+              <div className="text-4xl md:text-5xl font-heading font-black text-p5-red mb-2">
+                {wikiStats.totalCollectibles}
+              </div>
+              <div className="text-p5-gray-light text-sm">收集品</div>
             </div>
           </div>
         </div>

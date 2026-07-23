@@ -1,31 +1,16 @@
 import { useState, useMemo } from 'react'
 import { motion } from 'framer-motion'
-
-// 临时数据，后续 Phase 2 会替换为真实数据
-const placeholderPersonas = Array.from({ length: 20 }, (_, i) => ({
-  id: i + 1,
-  name: `Persona ${i + 1}`,
-  arcana: ['愚者', '魔术师', '女教皇', '女帝', '皇帝', '教皇', '恋人', '战车', '正义', '隐者', '命运', '刚毅', '刑死者', '死神', '节制', '恶魔', '塔星', '星月', '太阳', '审判'][i] ?? '愚者',
-  level: Math.floor(Math.random() * 90) + 1,
-  stats: {
-    st: Math.floor(Math.random() * 50) + 10,
-    ma: Math.floor(Math.random() * 50) + 10,
-    en: Math.floor(Math.random() * 50) + 10,
-    ag: Math.floor(Math.random() * 50) + 10,
-    lu: Math.floor(Math.random() * 50) + 10,
-  },
-  resist: ['-', '弱', '耐', '无', '反', '吸'][Math.floor(Math.random() * 6)] ?? '-',
-}))
-
-const arcanaOptions = [...new Set(placeholderPersonas.map(p => p.arcana))].sort()
+import { personas, getAllArcanas } from '@/data/persona'
 
 export default function PersonaList() {
   const [search, setSearch] = useState('')
   const [arcanaFilter, setArcanaFilter] = useState('')
   const [sortBy, setSortBy] = useState<'name' | 'level' | 'arcana'>('level')
 
+  const arcanas = getAllArcanas()
+
   const filtered = useMemo(() => {
-    let result = [...placeholderPersonas]
+    let result = [...personas]
     
     if (search) {
       result = result.filter(p => 
@@ -47,6 +32,17 @@ export default function PersonaList() {
     return result
   }, [search, arcanaFilter, sortBy])
 
+  const getResistanceColor = (resistance: string) => {
+    switch (resistance) {
+      case '弱点': return 'text-p5-red'
+      case '耐性': return 'text-p5-green'
+      case '无效': return 'text-p5-blue'
+      case '反射': return 'text-p5-purple'
+      case '吸收': return 'text-p5-gold'
+      default: return 'text-p5-gray-light'
+    }
+  }
+
   return (
     <div className="min-h-screen py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -60,7 +56,7 @@ export default function PersonaList() {
             Persona <span className="text-p5-red">图鉴</span>
           </h1>
           <p className="text-p5-gray-light">
-            全部 192 个人格面具的详细资料，包括属性、弱点、技能和合成方法
+            全部 {personas.length} 个人格面具的详细资料，包括属性、弱点、技能和合成方法
           </p>
         </motion.div>
 
@@ -89,7 +85,7 @@ export default function PersonaList() {
                 className="p5-input"
               >
                 <option value="">全部</option>
-                {arcanaOptions.map(arcana => (
+                {arcanas.map(arcana => (
                   <option key={arcana} value={arcana}>{arcana}</option>
                 ))}
               </select>
@@ -125,9 +121,9 @@ export default function PersonaList() {
               key={persona.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.05 }}
+              transition={{ delay: index * 0.02 }}
             >
-              <div className="p5-card-hover p-6">
+              <div className="p5-card-hover p-6 h-full flex flex-col">
                 <div className="flex justify-between items-start mb-4">
                   <div>
                     <h3 className="text-lg font-heading font-bold text-p5-white">
@@ -148,14 +144,41 @@ export default function PersonaList() {
                   ))}
                 </div>
                 
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-p5-gray-light">
-                    物理: {persona.resist}
-                  </span>
-                  <button className="text-xs text-p5-red hover:text-p5-red-light transition-colors">
-                    详情 →
-                  </button>
+                {/* Resistances */}
+                <div className="mb-4">
+                  <div className="text-xs text-p5-gray-light mb-2">抗性</div>
+                  <div className="grid grid-cols-5 gap-1">
+                    {Object.entries(persona.resistances).slice(0, 5).map(([key, value]) => (
+                      <div key={key} className="text-center">
+                        <div className="text-xs text-p5-gray-light">{key.slice(0, 2)}</div>
+                        <div className={`text-xs font-bold ${getResistanceColor(value)}`}>
+                          {value === '-' ? '·' : value}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
+                
+                {/* Skills */}
+                {persona.skills.length > 0 && (
+                  <div className="mt-auto">
+                    <div className="text-xs text-p5-gray-light mb-2">技能</div>
+                    <div className="space-y-1">
+                      {persona.skills.slice(0, 2).map((skill, i) => (
+                        <div key={i} className="flex items-center justify-between text-xs">
+                          <span className="text-p5-white">{skill.name}</span>
+                          <span className="text-p5-gray-light">{skill.element}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                
+                {persona.isDlc && (
+                  <div className="mt-3">
+                    <span className="p5-tag-gold">DLC</span>
+                  </div>
+                )}
               </div>
             </motion.div>
           ))}
